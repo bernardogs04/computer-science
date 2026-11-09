@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Dashboard de vendas — Trio Parada Dura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="pagina-simples">
+  <header class="topo-simples">
+    <a href="index.html" class="topo-simples__logo"><img src="assets/images/logo.png" alt="Trio Parada Dura"></a>
+    <a href="index.html" class="btn btn-voltar">← Voltar ao cardápio</a>
+  </header>
+
+  <main class="dashboard-pagina">
+    <p id="acesso-status" class="vazio">Verificando permissão...</p>
+
+    <div id="dashboard" hidden>
+      <h1 class="form-titulo">Dashboard de vendas</h1>
+
+      <!-- Filtros / controles (eventos) -->
+      <section class="dash-controles" aria-label="Filtros do dashboard">
+        <label>Categoria
+          <select id="filtro-categoria">
+            <option value="">Todas as categorias</option>
+          </select>
+        </label>
+
+        <label>Gráfico de produtos
+          <select id="tipo-grafico">
+            <option value="pie">Pizza</option>
+            <option value="doughnut">Rosca</option>
+            <option value="bar">Barras</option>
+          </select>
+        </label>
+
+        <button type="button" id="btn-atualizar" class="btn">↻ Atualizar dados</button>
+        <span id="dash-atualizado" class="dash-atualizado" aria-live="polite"></span>
+      </section>
+
+      <p id="dash-mensagem" class="form-mensagem" role="status" aria-live="polite"></p>
+
+      <!-- Indicadores -->
+      <section class="dash-kpis" aria-label="Indicadores de vendas">
+        <article class="kpi">
+          <span class="kpi__rotulo">Total de vendas</span>
+          <strong class="kpi__valor" id="kpi-vendas">0</strong>
+          <span class="kpi__detalhe">unidades vendidas</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi__rotulo">Faturamento</span>
+          <strong class="kpi__valor" id="kpi-faturamento">R$ 0,00</strong>
+          <span class="kpi__detalhe">soma dos pedidos finalizados</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi__rotulo">Pedidos finalizados</span>
+          <strong class="kpi__valor" id="kpi-pedidos">0</strong>
+          <span class="kpi__detalhe">carrinhos concluídos</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi__rotulo">Ticket médio</span>
+          <strong class="kpi__valor" id="kpi-ticket">R$ 0,00</strong>
+          <span class="kpi__detalhe">faturamento por pedido</span>
+        </article>
+      </section>
+
+      <p id="dash-vazio" class="vazio" hidden>
+        Ainda não há vendas registradas. Finalize um pedido na página inicial para ver os gráficos.
+      </p>
+
+      <!-- Gráficos (Chart.js) -->
+      <section class="dash-graficos" id="dash-graficos" aria-label="Gráficos de vendas">
+        <article class="dash-card dash-card--grande">
+          <h2 id="titulo-grafico-produtos">Produtos mais vendidos</h2>
+          <div class="dash-canvas"><canvas id="grafico-produtos" role="img"
+              aria-label="Gráfico dos produtos mais vendidos"></canvas></div>
+        </article>
+
+        <article class="dash-card">
+          <h2>Faturamento por categoria</h2>
+          <div class="dash-canvas"><canvas id="grafico-categorias" role="img"
+              aria-label="Gráfico de faturamento por categoria"></canvas></div>
+        </article>
+
+        <article class="dash-card">
+          <h2>Faturamento por dia</h2>
+          <div class="dash-canvas"><canvas id="grafico-dias" role="img"
+              aria-label="Gráfico de faturamento por dia"></canvas></div>
+        </article>
+
+        <article class="dash-card dash-card--grande">
+          <h2>Ranking de produtos</h2>
+          <div class="dash-tabela-wrap">
+            <table class="dash-tabela">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th class="num">Vendas</th>
+                  <th class="num">Faturamento</th>
+                </tr>
+              </thead>
+              <tbody id="dash-ranking"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <!-- Chart.js (versão fixa via CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="assets/scripts/script.js"></script>
+  <script src="assets/scripts/dashboard.js"></script>
+</body>
+
+</html>

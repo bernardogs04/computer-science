@@ -1,0 +1,11 @@
+{
+  "name": "trio-parada-dura",
+  "version": "1.0.0",
+  "description": "Cardápio virtual com JSON Server",
+  "scripts": {
+    "start": "json-server --watch db/db.json --static ./public --port 3000"
+  },
+  "devDependencies": {
+    "json-server": "^0.17.4"
+  }
+}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Dashboard de vendas — Trio Parada Dura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="pagina-simples">
+  <header class="topo-simples">
+    <a href="index.html" class="topo-simples__logo"><img src="assets/images/logo.png" alt="Trio Parada Dura"></a>
+    <a href="index.html" class="btn btn-voltar">← Voltar ao cardápio</a>
+  </header>
+
+  <main class="dashboard-pagina">
+    <p id="acesso-status" class="vazio">Verificando permissão...</p>
+
+    <div id="dashboard" hidden>
+      <h1 class="form-titulo">Dashboard de vendas</h1>
+
+      <!-- Modo de visualização -->
+      <div class="seg seg--grande" id="modo-visualizacao" role="group" aria-label="Modo de visualização">
+        <button type="button" data-modo="geral" aria-pressed="true"><span aria-hidden="true">📊</span> Visão geral</button>
+        <button type="button" data-modo="item" aria-pressed="false"><span aria-hidden="true">🔍</span> Por item</button>
+      </div>
+
+      <!-- Filtros / controles (eventos) -->
+      <section class="dash-controles" aria-label="Filtros do dashboard">
+        <div class="dash-grupo dash-grupo--largo">
+          <span class="dash-grupo__rotulo" id="rotulo-categoria">Categoria</span>
+          <div class="pills" id="filtro-categoria" role="group" aria-labelledby="rotulo-categoria"></div>
+        </div>
+
+        <div class="dash-grupo">
+          <span class="dash-grupo__rotulo" id="rotulo-tipo">Tipo de gráfico</span>
+          <div class="seg" id="tipo-grafico" role="group" aria-labelledby="rotulo-tipo">
+            <button type="button" data-tipo="pie" aria-pressed="true"><span aria-hidden="true">🥧</span> Pizza</button>
+            <button type="button" data-tipo="bar" aria-pressed="false"><span aria-hidden="true">📊</span> Barras</button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-atualizar" class="btn">↻ Atualizar dados</button>
+      </section>
+
+      <p id="dash-mensagem" class="form-mensagem" role="status" aria-live="polite"></p>
+
+      <!-- ===================== VISÃO GERAL ===================== -->
+      <div id="vista-geral">
+        <section class="dash-kpis" aria-label="Indicadores de vendas">
+          <article class="kpi">
+            <span class="kpi__rotulo">Total de vendas</span>
+            <strong class="kpi__valor" id="kpi-vendas">0</strong>
+            <span class="kpi__detalhe">unidades vendidas</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi__rotulo">Faturamento</span>
+            <strong class="kpi__valor" id="kpi-faturamento">R$ 0,00</strong>
+            <span class="kpi__detalhe">soma dos pedidos finalizados</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi__rotulo">Pedidos finalizados</span>
+            <strong class="kpi__valor" id="kpi-pedidos">0</strong>
+            <span class="kpi__detalhe">carrinhos concluídos</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi__rotulo">Ticket médio</span>
+            <strong class="kpi__valor" id="kpi-ticket">R$ 0,00</strong>
+            <span class="kpi__detalhe">faturamento por pedido</span>
+          </article>
+        </section>
+
+        <p id="dash-vazio" class="vazio" hidden>
+          Ainda não há vendas registradas. Finalize um pedido na página inicial para ver os gráficos.
+        </p>
+
+        <section class="dash-graficos" id="dash-graficos" aria-label="Gráficos de vendas">
+          <article class="dash-card dash-card--grande">
+            <h2 id="titulo-grafico-produtos">Produtos mais vendidos</h2>
+            <div class="dash-canvas"><canvas id="grafico-produtos" role="img"
+                aria-label="Gráfico dos produtos mais vendidos"></canvas></div>
+          </article>
+
+          <article class="dash-card">
+            <h2>Faturamento por categoria</h2>
+            <div class="dash-canvas"><canvas id="grafico-categorias" role="img"
+                aria-label="Gráfico de faturamento por categoria"></canvas></div>
+          </article>
+
+          <article class="dash-card">
+            <h2>Faturamento por dia</h2>
+            <div class="dash-canvas"><canvas id="grafico-dias" role="img"
+                aria-label="Gráfico de faturamento por dia"></canvas></div>
+          </article>
+
+          <article class="dash-card dash-card--grande">
+            <h2>Ranking de produtos</h2>
+            <div class="dash-tabela-wrap">
+              <table class="dash-tabela">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Produto</th>
+                    <th>Categoria</th>
+                    <th class="num">Vendas</th>
+                    <th class="num">Faturamento</th>
+                  </tr>
+                </thead>
+                <tbody id="dash-ranking"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- ===================== POR ITEM ===================== -->
+      <div id="vista-item" hidden>
+        <h2 class="dash-subtitulo">Escolha um item</h2>
+        <div class="pills pills--itens" id="seletor-item" role="group" aria-label="Itens do cardápio"></div>
+
+        <p id="item-vazio" class="vazio" hidden>Nenhum item nesta categoria.</p>
+
+        <div id="item-painel">
+          <header class="item-cabecalho">
+            <span class="card-category" id="item-categoria"></span>
+            <h2 id="item-titulo"></h2>
+          </header>
+
+          <section class="dash-kpis dash-kpis--3" aria-label="Indicadores do item">
+            <article class="kpi">
+              <span class="kpi__rotulo">Unidades vendidas</span>
+              <strong class="kpi__valor" id="kpi-item-vendas">0</strong>
+              <span class="kpi__detalhe">atributo “vendas” do produto</span>
+            </article>
+            <article class="kpi">
+              <span class="kpi__rotulo">Faturamento do item</span>
+              <strong class="kpi__valor" id="kpi-item-faturamento">R$ 0,00</strong>
+              <span class="kpi__detalhe">inclui os extras comprados</span>
+            </article>
+            <article class="kpi">
+              <span class="kpi__rotulo">Pedidos com o item</span>
+              <strong class="kpi__valor" id="kpi-item-pedidos">0</strong>
+              <span class="kpi__detalhe">carrinhos que incluíram o item</span>
+            </article>
+          </section>
+
+          <p id="item-sem-vendas" class="vazio" hidden>Este item ainda não foi vendido.</p>
+
+          <section class="dash-graficos" id="item-graficos" aria-label="Gráficos do item">
+            <article class="dash-card">
+              <h2>Opções mais pedidas</h2>
+              <div class="dash-canvas" id="wrap-item-opcoes"><canvas id="grafico-item-opcoes" role="img"
+                  aria-label="Opções mais pedidas do item"></canvas></div>
+              <p class="vazio" id="vazio-item-opcoes" hidden></p>
+            </article>
+
+            <article class="dash-card">
+              <h2>Ingredientes mais removidos</h2>
+              <div class="dash-canvas" id="wrap-item-removidos"><canvas id="grafico-item-removidos" role="img"
+                  aria-label="Ingredientes mais removidos do item"></canvas></div>
+              <p class="vazio" id="vazio-item-removidos" hidden></p>
+            </article>
+
+            <article class="dash-card dash-card--grande">
+              <h2>Extras mais adicionados</h2>
+              <div class="dash-canvas" id="wrap-item-extras"><canvas id="grafico-item-extras" role="img"
+                  aria-label="Extras mais adicionados ao item"></canvas></div>
+              <p class="vazio" id="vazio-item-extras" hidden></p>
+            </article>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Chart.js (versão fixa via CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="assets/scripts/script.js"></script>
+  <script src="assets/scripts/dashboard.js"></script>
+</body>
+
+</html>

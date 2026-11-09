@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Cadastrar produto — Trio Parada Dura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="pagina-simples">
+  <header class="topo-simples">
+    <a href="index.html" class="topo-simples__logo"><img src="images/logo.png" alt="Trio Parada Dura"></a>
+    <a href="index.html" class="btn btn-voltar">← Voltar ao cardápio</a>
+  </header>
+
+  <main class="detalhes-pagina">
+    <p id="acesso-status" class="vazio">Verificando permissão...</p>
+
+    <h1 class="form-titulo" id="form-titulo" hidden>Cadastrar produto</h1>
+
+    <form id="form-produto" class="form-produto" hidden>
+      <label>Nome
+        <input type="text" name="nome" required>
+      </label>
+
+      <label>Categoria
+        <select name="categoria" id="campo-categoria" required></select>
+      </label>
+
+      <label>Preço (R$)
+        <input type="number" name="preco" min="0" step="0.01" required>
+      </label>
+
+      <label>Imagem (URL ou caminho)
+        <input type="text" name="imagem" placeholder="images/meu-produto.jpg" required>
+      </label>
+
+      <label>Descrição curta
+        <input type="text" name="descricaoCurta" required>
+      </label>
+
+      <label>Descrição completa
+        <textarea name="descricaoCompleta" rows="4" required></textarea>
+      </label>
+
+      <label>Tags (separadas por vírgula)
+        <input type="text" name="tags" placeholder="carne, grelhado">
+      </label>
+
+      <label class="form-check"><input type="checkbox" name="destaque"> Item em destaque</label>
+      <label class="form-check"><input type="checkbox" name="emEstoque" checked> Em estoque</label>
+
+      <button type="submit" class="btn btn-enviar">Cadastrar</button>
+      <p id="form-mensagem" class="form-mensagem" role="status" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="cadastro_produto.js"></script>
+</body>
+
+</html>

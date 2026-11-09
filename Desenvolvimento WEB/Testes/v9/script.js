@@ -299,7 +299,6 @@ const STORAGE_KEY = "trio-parada-dura:vendas";
 
 const destacados = new Set();
 const listaDestaques = document.getElementById("destaques-lista");
-const detalheProduto = document.getElementById("detalhes-produto");
 
 function formatPrice(preco) {
   return "R$ " + preco.toFixed(2).replace(".", ",");
@@ -691,9 +690,6 @@ function createProductCard(produto) {
 
   // Imagem
   const caixaImagem = criarElemento("div", "card-image");
-  const linkImagem = criarElemento("a", "card-image-link");
-  linkImagem.href = `detalhes.html?id=${encodeURIComponent(produto.id)}`;
-  linkImagem.setAttribute("aria-label", `Ver detalhes de ${produto.nome}`);
   const imagem = document.createElement("img");
   imagem.setAttribute("src", produto.imagem);
   imagem.setAttribute("alt", produto.nome);
@@ -704,15 +700,11 @@ function createProductCard(produto) {
     caixaImagem.appendChild(criarElemento("span", "", "Foto não disponível"));
   }, { once: true });
   caixaImagem.appendChild(imagem);
-  linkImagem.appendChild(caixaImagem);
 
   // Informações
   const info = criarElemento("div", "card-info");
   const categoria = criarElemento("span", "card-category", produto.categoria);
   const titulo = criarElemento("h2", "card-title", produto.nome);
-  const linkTitulo = criarElemento("a", "card-title-link", produto.nome);
-  linkTitulo.href = `detalhes.html?id=${encodeURIComponent(produto.id)}`;
-  titulo.replaceChildren(linkTitulo);
   const descricao = criarElemento("p", "desc", produto.descricao);
   const preco = criarElemento("p", "price", formatPrice(produto.preco));
   const estoque = criarElemento("p", "stock", produto.emEstoque ? "Em estoque" : "Esgotado");
@@ -739,7 +731,7 @@ function createProductCard(produto) {
   }
 
   info.append(categoria, titulo, descricao, preco, estoque, acoesCompra);
-  card.append(linkImagem, info);
+  card.append(caixaImagem, info);
 
   // ----- Eventos dos botões do card (B.4) -----
   btnAdicionar.addEventListener("click", () => abrirModal(produto, btnAdicionar));
@@ -797,12 +789,6 @@ function renderizar() {
   renderProducts(filterProducts());
 }
 
-function criarLinkDetalhe(produto, classes = "", texto = "Ver detalhes") {
-  const link = criarElemento("a", classes, texto);
-  link.href = `detalhes.html?id=${encodeURIComponent(produto.id)}`;
-  return link;
-}
-
 function iniciarCarrosselDestaques() {
   if (!listaDestaques) return;
 
@@ -822,18 +808,16 @@ function iniciarCarrosselDestaques() {
   function renderizarDestaque() {
     const produto = destaques[indice];
     const cartao = criarElemento("article", "destaque-card");
-    const linkImagem = document.createElement("a");
-    linkImagem.href = `detalhes.html?id=${encodeURIComponent(produto.id)}`;
-    linkImagem.setAttribute("aria-label", `Ver detalhes de ${produto.nome}`);
+    const caixaImagem = criarElemento("div", "destaque-card__imagem");
     const imagem = document.createElement("img");
     imagem.src = produto.imagem;
     imagem.alt = produto.nome;
     imagem.addEventListener("error", () => {
       imagem.remove();
-      linkImagem.classList.add("destaque-card__imagem--missing");
-      linkImagem.appendChild(criarElemento("span", "", "Foto não disponível"));
+      caixaImagem.classList.add("destaque-card__imagem--missing");
+      caixaImagem.appendChild(criarElemento("span", "", "Foto não disponível"));
     }, { once: true });
-    linkImagem.appendChild(imagem);
+    caixaImagem.appendChild(imagem);
 
     const informacoes = criarElemento("div", "destaque-card__info");
     informacoes.append(
@@ -841,8 +825,7 @@ function iniciarCarrosselDestaques() {
       criarElemento("h3", "", produto.nome),
       criarElemento("p", "", produto.descricao)
     );
-    informacoes.appendChild(criarLinkDetalhe(produto, "btn btn-destaque-detalhes"));
-    cartao.append(linkImagem, informacoes);
+    cartao.append(caixaImagem, informacoes);
     listaDestaques.replaceChildren(cartao);
 
     const posicao = document.getElementById("destaques-posicao");
@@ -891,135 +874,6 @@ function iniciarCarrosselDestaques() {
   atualizarTimer();
 }
 
-function renderizarAutoria() {
-  const container = document.getElementById("autoria-conteudo");
-  if (!container) return;
-
-  const autor = data.autor || {};
-  const informacoes = [
-    ["Nome", autor.nome],
-    ["Turma", autor.turma]
-  ];
-
-  container.replaceChildren();
-  informacoes.forEach(([rotulo, valor]) => {
-    const paragrafo = criarElemento("p", "", "");
-    paragrafo.append(criarElemento("strong", "", `${rotulo}:`), ` ${valor || "Configure em data.autor no script.js"}`);
-    container.appendChild(paragrafo);
-  });
-
-  const redes = Array.isArray(autor.redesSociais) ? autor.redesSociais : [];
-  if (redes.length > 0) {
-    const nav = criarElemento("nav", "autoria__redes");
-    nav.setAttribute("aria-label", "Redes sociais do autor");
-    redes.forEach(rede => {
-      if (!rede.nome || !rede.url) return;
-      const link = criarElemento("a", "", rede.nome);
-      link.href = rede.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      nav.appendChild(link);
-    });
-    if (nav.childElementCount > 0) container.appendChild(nav);
-  } else {
-    container.appendChild(criarElemento("p", "", "Adicione suas redes em data.autor.redesSociais no script.js."));
-  }
-}
-
-function renderizarPaginaDetalhes() {
-  if (!detalheProduto) return;
-
-  const id = Number(new URLSearchParams(window.location.search).get("id"));
-  const produto = data.produtos.find(item => item.id === id);
-  const breadcrumbNome = document.getElementById("detalhe-breadcrumb-nome");
-
-  if (!produto) {
-    document.title = "Produto não encontrado — Trio Parada Dura";
-    breadcrumbNome.textContent = "Produto não encontrado";
-    const voltar = criarElemento("a", "btn btn-detalhes-voltar", "Voltar ao cardápio");
-    voltar.href = "index.html";
-    detalheProduto.replaceChildren(
-      criarElemento("h1", "", "Produto não encontrado"),
-      criarElemento("p", "", "Confira o endereço e tente novamente."),
-      voltar
-    );
-    return;
-  }
-
-  document.title = `${produto.nome} — Trio Parada Dura`;
-  breadcrumbNome.textContent = produto.nome;
-
-  const cabecalho = criarElemento("header", "produto-detalhe__cabecalho");
-  cabecalho.append(
-    criarElemento("span", "card-category", produto.categoria),
-    criarElemento("h1", "", produto.nome),
-    criarElemento("p", "produto-detalhe__descricao", produto.descricao)
-  );
-
-  const secaoInformacoes = criarElemento("section", "produto-detalhe__secao");
-  secaoInformacoes.appendChild(criarElemento("h2", "", "Informações gerais"));
-  const grade = criarElemento("dl", "produto-detalhe__grade");
-  const campos = [
-    ["Categoria", produto.categoria],
-    ["Preço", formatPrice(produto.preco)],
-    ["Disponibilidade", produto.emEstoque ? "Em estoque" : "Esgotado"],
-    ["Ingredientes", produto.ingredientes.length ? produto.ingredientes.join(", ") : "Não informado"],
-    ["Descrição", produto.descricao]
-  ];
-  if (produto.removiveis.length > 0) {
-    campos.push(["Ingredientes removíveis", produto.removiveis.join(", ")]);
-  }
-  if (produto.opcoesProduto?.length) {
-    campos.push(["Opções disponíveis", produto.opcoesProduto.join(", ")]);
-  }
-  if (produto.extras?.length) {
-    campos.push([
-      "Adicionais",
-      produto.extras.map(extra => `${extra.nome} (${extra.preco === 0 ? "grátis" : formatPrice(extra.preco)})`).join(", ")
-    ]);
-  }
-
-  campos.forEach(([rotulo, valor]) => {
-    const item = criarElemento("div", "produto-detalhe__campo");
-    item.append(criarElemento("dt", "", rotulo), criarElemento("dd", "", valor));
-    grade.appendChild(item);
-  });
-  secaoInformacoes.appendChild(grade);
-
-  const secaoFotos = criarElemento("section", "produto-detalhe__secao");
-  secaoFotos.appendChild(criarElemento("h2", "", "Fotos do produto"));
-  const galeria = criarElemento("div", "produto-detalhe__galeria");
-  const fotos = produto.fotos?.length
-    ? produto.fotos
-    : [{ imagem: produto.imagem, titulo: produto.nome }];
-  const semFotos = criarElemento("p", "produto-detalhe__sem-fotos", "Não há fotos disponíveis para este produto.");
-  let fotosCarregadas = 0;
-
-  fotos.forEach(foto => {
-    const figura = criarElemento("figure", "produto-foto");
-    const imagem = document.createElement("img");
-    imagem.src = foto.imagem;
-    imagem.alt = foto.titulo || produto.nome;
-    imagem.loading = "lazy";
-    imagem.addEventListener("load", () => {
-      fotosCarregadas += 1;
-      semFotos.hidden = true;
-    }, { once: true });
-    imagem.addEventListener("error", () => {
-      figura.remove();
-      semFotos.hidden = fotosCarregadas > 0 || galeria.childElementCount > 0;
-    }, { once: true });
-    figura.append(imagem, criarElemento("figcaption", "", foto.titulo || produto.nome));
-    galeria.appendChild(figura);
-  });
-
-  semFotos.hidden = true;
-  secaoFotos.append(galeria, semFotos);
-  const linkInicio = criarElemento("a", "btn btn-detalhes-voltar", "Voltar ao cardápio");
-  linkInicio.href = "index.html";
-  detalheProduto.replaceChildren(cabecalho, secaoInformacoes, secaoFotos, linkInicio);
-}
-
 function ativarAba(categoria) {
   abas.forEach(aba => {
     const ativa = CATEGORIAS[aba.dataset.page] === categoria;
@@ -1061,7 +915,6 @@ function iniciarPaginaInicial() {
   renderizar();
   iniciarCarrosselDestaques();
   iniciarCarrossel();
-  renderizarAutoria();
 }
 
 /* =====================================================================
@@ -1173,7 +1026,3 @@ function iniciarCarrossel() {
 }
 
 if (listaProdutos) iniciarPaginaInicial();
-if (detalheProduto) {
-  renderizarPaginaDetalhes();
-  renderizarAutoria();
-}
