@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Dashboard de vendas — Trio Parada Dura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Work+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body class="pagina-simples">
+  <header class="topo-simples">
+    <a href="index.html" class="topo-simples__logo"><img src="assets/images/logo.png" alt="Trio Parada Dura"></a>
+    <a href="index.html" class="btn btn-voltar">← Voltar ao cardápio</a>
+  </header>
+
+  <main class="dashboard-pagina">
+    <p id="acesso-status" class="vazio">Verificando permissão...</p>
+
+    <div id="dashboard" hidden>
+      <h1 class="form-titulo">Dashboard de vendas</h1>
+
+      <!-- mensagem de erro, se der problema -->
+      <p id="dash-mensagem" class="form-mensagem form-mensagem--erro"></p>
+
+      <!-- números principais -->
+      <section class="dash-kpis">
+        <article class="kpi">
+          <span class="kpi__rotulo">Total de vendas</span>
+          <strong class="kpi__valor" id="kpi-vendas">0</strong>
+          <span class="kpi__detalhe">unidades vendidas</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi__rotulo">Faturamento</span>
+          <strong class="kpi__valor" id="kpi-faturamento">R$ 0,00</strong>
+          <span class="kpi__detalhe">soma dos pedidos finalizados</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi__rotulo">Pedidos finalizados</span>
+          <strong class="kpi__valor" id="kpi-pedidos">0</strong>
+          <span class="kpi__detalhe">carrinhos concluídos</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi__rotulo">Ticket médio</span>
+          <strong class="kpi__valor" id="kpi-ticket">R$ 0,00</strong>
+          <span class="kpi__detalhe">faturamento por pedido</span>
+        </article>
+      </section>
+
+      <!-- gráficos -->
+      <section class="dash-graficos">
+        <article class="dash-card">
+          <h2>Produtos mais vendidos</h2>
+          <div class="dash-canvas"><canvas id="grafico-pizza"></canvas></div>
+        </article>
+
+        <article class="dash-card">
+          <h2>Faturamento por categoria</h2>
+          <div class="dash-canvas"><canvas id="grafico-barras"></canvas></div>
+        </article>
+
+        <!-- tabela de ranking -->
+        <article class="dash-card dash-card--grande">
+          <h2>Ranking de produtos</h2>
+          <div class="dash-tabela-wrap">
+            <table class="dash-tabela">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Produto</th>
+                  <th>Categoria</th>
+                  <th class="num">Vendas</th>
+                </tr>
+              </thead>
+              <tbody id="dash-ranking"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <!-- biblioteca de gráficos Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <script src="assets/scripts/comum.js"></script>
+  <script src="assets/scripts/dashboard.js"></script>
+</body>
+
+</html>
