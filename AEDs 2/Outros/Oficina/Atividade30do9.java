@@ -1,109 +1,99 @@
-import java.util.*;
+class Celula {
+    int elemento;
+    Celula sup;
+    Celula inf;
+    Celula prox;
+    Celula ant;
 
-	class Calula{
-	
-	public int elemento;
-	public Celula sup, inf, prox, ant;
+    Celula(int elemento) {
+        this.elemento = elemento;
+    }
+}
 
-	Celula(){
-		this.elemento = x;
-		sup = null;
-		inf = null;
-		dir = null;
-		esq = null;
-		}
-	}	
+class Matriz {
+    private final int linha;
+    private final int coluna;
+    private final Celula inicio;
 
-	public class Matriz(int linha, int coluna){
-		this.linha = linha;
-		this.coluna = coluna;
-		int inicio = new Celula();
-		int fim;
-		int contador = 0;
+    Matriz(int linha, int coluna) {
+        if (linha <= 0 || coluna <= 0) {
+            throw new IllegalArgumentException("A matriz deve ter dimensoes positivas.");
+        }
 
-		Celula i = inicio;
-		for (int j = 1; j < coluna; j++){
-			i.dir = new Celula(contador++);
-			i.dir.esq = i;
-			i = i.dir;
-		}
+        this.linha = linha;
+        this.coluna = coluna;
+        this.inicio = new Celula(0);
 
-		i = inicio;
-		for (int l = 1; l < linha; l++){
-			i.inf = new Celula(contador++);
-			i.inf.sup = i;
-			Celula atual = i.inf;
-			Celula acima = i;
-			for (int c = 1; c < coluna; c++){
-				atual.dir = new Celula(contador++);
-				atual.dir.esq = atual;
+        Celula primeiraDaLinha = inicio;
+        int elemento = 1;
 
-				acima = acima.dir;
-				acima.inf = atual.dir;
-				atual.dir.sup = acima;
+        for (int l = 0; l < linha; l++) {
+            Celula atual = primeiraDaLinha;
+            Celula acima = atual.sup;
 
-				atual = atual.dir;
-			}
-			i = i.inf;
-		}
-	}
+            for (int c = 0; c < coluna; c++) {
+                if (c > 0) {
+                    atual.prox = new Celula(elemento++);
+                    atual.prox.ant = atual;
+                    atual = atual.prox;
+                    if (l > 0) {
+                        acima = acima.prox;
+                        atual.sup = acima;
+                        acima.inf = atual;
+                    }
+                }
+            }
 
-	public class Caracol(Matriz; int linha; int coluna){
-		Celula tmp1 = inicio;
+            if (l + 1 < linha) {
+                primeiraDaLinha.inf = new Celula(elemento++);
+                primeiraDaLinha.inf.sup = primeiraDaLinha;
+                primeiraDaLinha = primeiraDaLinha.inf;
+            }
+        }
+    }
 
-		for (int i = 0; i < linha; i++){
-			if (i % 2 == 0){
-				for (int j = coluna; j > 0; j--){
-					System.out.println (tmp1.elemento);
-					tmp1 = tmp1.esq;
-				}
-				tmp1 = tm1.inf;
-			}
-			else{
-				for (int j = 0; j < coluna; j++){
-					System.out.println (tmp1.elemento);
-					tmp1 = tmp1.dir;
-				}
-				tmp1 = tmp1.inf;
-			}
-			
-		}
-	}
+    void caracol() {
+        Celula primeiraDaLinha = inicio;
 
-	
+        for (int l = 0; l < linha; l++) {
+            Celula atual = primeiraDaLinha;
+            boolean esquerda = l % 2 == 0;
 
-	public class Invertido(Matriz, int linha, int coluna){
-		Celula tmp1 = inicio;
-		Calula tmp2 = inicio;
-		int contadorL = 0;
-		int contadorC = 0;
+            if (esquerda) {
+                while (atual.prox != null) {
+                    atual = atual.prox;
+                }
+            }
 
-		while (tmp2.prox != null){
-			tmp2.prox;
-			contadorL++;
-		}
+            for (int c = 0; c < coluna; c++) {
+                System.out.println(atual.elemento);
+                atual = esquerda ? atual.ant : atual.prox;
+            }
 
-		while (tmp1.inf != null){
-			tmp1.inf;
-			contadorC++;
-		}
-		tmp1 = tmp2;
+            primeiraDaLinha = primeiraDaLinha.inf;
+        }
+    }
 
-		for (int i = 0; i < contadorL; i++){
-			for (int j = 0; j < contadorC; j++){
-				System.out.println(tmp1.elemento);
-				tmp1 = tmp1.ant;
-			}
-			tmp2 = tmp2.inf;
-			tmp1 = tmp2;
-		}
+    void invertido() {
+        Celula primeiraDaLinha = inicio;
 
+        for (int l = 0; l < linha; l++) {
+            Celula atual = primeiraDaLinha;
+            while (atual.prox != null) {
+                atual = atual.prox;
+            }
 
+            for (int c = 0; c < coluna; c++) {
+                System.out.println(atual.elemento);
+                atual = atual.ant;
+            }
 
-	}
+            primeiraDaLinha = primeiraDaLinha.inf;
+        }
+    }
+}
 
-class Atividade30do9{
-	public static void main(String[] args){
-
-	}
+public class Atividade30do9 {
+    public static void main(String[] args) {
+    }
 }

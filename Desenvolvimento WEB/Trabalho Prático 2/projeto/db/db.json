@@ -1,0 +1,1065 @@
+{
+  "produtos": [
+    {
+      "id": 1,
+      "nome": "Picanha na Chapa",
+      "descricaoCurta": "Picanha suculenta grelhada no ponto certo, acompanhada de arroz, farofa e vinagrete.",
+      "descricaoCompleta": "A Picanha na Chapa é o carro-chefe da casa: um corte nobre selecionado, selado na chapa bem quente para manter o suco por dentro e a crosta dourada por fora. Acompanha arroz soltinho, farofa crocante e vinagrete fresco, tudo pensado para combinar com a carne. Porção farta, ideal para quem gosta de carne de verdade.",
+      "imagem": "assets/images/pratos-principais/picanha-na-chapa.jpg",
+      "categoria": "Pratos Principais",
+      "preco": 89.9,
+      "tags": [
+        "carne",
+        "grelhado",
+        "picanha",
+        "carro-chefe"
+      ],
+      "destaque": true,
+      "emEstoque": true,
+      "vendas": 3,
+      "ingredientes": [
+        "Picanha",
+        "Arroz",
+        "Farofa",
+        "Vinagrete"
+      ],
+      "removiveis": [
+        "Arroz",
+        "Farofa",
+        "Vinagrete"
+      ],
+      "extras": [
+        {
+          "nome": "Ovo frito",
+          "preco": 3
+        },
+        {
+          "nome": "Farofa extra",
+          "preco": 6
+        },
+        {
+          "nome": "Molho chimichurri",
+          "preco": 2.5
+        },
+        {
+          "nome": "Queijo coalho",
+          "preco": 10
+        },
+        {
+          "nome": "Batata frita",
+          "preco": 15
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "nome": "Ancho Grelhado",
+      "descricaoCurta": "Corte macio e marmorizado, grelhado na brasa e servido com batatas rústicas.",
+      "descricaoCompleta": "O Ancho é conhecido pela maciez e pela marmorização que deixa a carne suculenta. Grelhado na brasa até o ponto ideal, é servido com batatas rústicas douradas por fora e macias por dentro. Uma opção elegante para quem aprecia o sabor intenso do boi bem preparado.",
+      "imagem": "assets/images/pratos-principais/ancho-grelhado.jpg",
+      "categoria": "Pratos Principais",
+      "preco": 84.9,
+      "tags": [
+        "carne",
+        "grelhado",
+        "ancho",
+        "batata"
+      ],
+      "destaque": true,
+      "emEstoque": true,
+      "vendas": 0,
+      "ingredientes": [
+        "Ancho",
+        "Batatas Rústicas"
+      ],
+      "removiveis": [
+        "Batatas Rústicas"
+      ],
+      "extras": [
+        {
+          "nome": "Molho chimichurri",
+          "preco": 2.5
+        },
+        {
+          "nome": "Queijo coalho",
+          "preco": 10
+        },
+        {
+          "nome": "Batata frita",
+          "preco": 15
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "nome": "Costela Assada",
+      "descricaoCurta": "Costela assada lentamente até desmanchar, servida com mandioca cozida e molho especial.",
+      "descricaoCompleta": "Nossa costela é assada lentamente por horas, até desmanchar ao toque do garfo. Vem acompanhada de mandioca cozida bem macia e do molho especial da casa, que realça o sabor defumado da carne. Um prato reconfortante e generoso.",
+      "imagem": "assets/images/pratos-principais/costela-assada.jpg",
+      "categoria": "Pratos Principais",
+      "preco": 79.9,
+      "tags": [
+        "carne",
+        "assado",
+        "costela",
+        "mandioca"
+      ],
+      "destaque": true,
+      "emEstoque": true,
+      "vendas": 5,
+      "ingredientes": [
+        "Costela",
+        "Mandioca Cozida",
+        "Molho Especial"
+      ],
+      "removiveis": [
+        "Mandioca Cozida",
+        "Molho Especial"
+      ],
+      "extras": [
+        {
+          "nome": "Molho chimichurri",
+          "preco": 2.5
+        },
+        {
+          "nome": "Queijo coalho",
+          "preco": 10
+        },
+        {
+          "nome": "Batata frita",
+          "preco": 15
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "nome": "Fraldinha com Alho",
+      "descricaoCurta": "Fraldinha grelhada com alho dourado, acompanhada de arroz e salada.",
+      "descricaoCompleta": "A Fraldinha é grelhada no ponto e finalizada com alho dourado, que traz aroma e sabor marcantes sem sobrepor o gosto da carne. Acompanha arroz branco e salada fresca, formando uma refeição leve e equilibrada.",
+      "imagem": "assets/images/pratos-principais/fraldinha-com-alho.jpg",
+      "categoria": "Pratos Principais",
+      "preco": 74.9,
+      "tags": [
+        "carne",
+        "grelhado",
+        "fraldinha",
+        "alho"
+      ],
+      "destaque": false,
+      "emEstoque": true,
+      "vendas": 0,
+      "ingredientes": [
+        "Fraldinha",
+        "Arroz",
+        "Salada"
+      ],
+      "removiveis": [
+        "Arroz",
+        "Salada"
+      ],
+      "extras": [
+        {
+          "nome": "Molho chimichurri",
+          "preco": 2.5
+        },
+        {
+          "nome": "Queijo coalho",
+          "preco": 10
+        },
+        {
+          "nome": "Batata frita",
+          "preco": 15
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "nome": "Burger Parada Dura",
+      "descricaoCurta": "Hambúrguer de carne bovina, queijo derretido, cebola caramelizada e molho da casa no pão macio.",
+      "descricaoCompleta": "Hambúrguer de carne bovina suculento, com queijo derretido, cebola caramelizada e o molho da casa, servido em pão macio levemente tostado. Você escolhe o ponto da carne: mal passado, ao ponto ou bem passado.",
+      "imagem": "assets/images/lanches/burger-parada-dura.jpeg",
+      "categoria": "Lanches",
+      "preco": 36.9,
+      "tags": [
+        "hambúrguer",
+        "lanche",
+        "queijo",
+        "carne"
+      ],
+      "destaque": false,
+      "emEstoque": true,
+      "vendas": 2,
+      "ingredientes": [
+        "Hambúrguer de carne bovina",
+        "Queijo derretido",
+        "Cebola caramelizada",
+        "Molho da casa"
+      ],
+      "removiveis": [
+        "Queijo derretido",
+        "Cebola caramelizada",
+        "Molho da casa"
+      ],
+      "extras": [
+        {
+          "nome": "Ovo frito",
+          "preco": 3
+        },
+        {
+          "nome": "Bacon",
+          "preco": 6
+        },
+        {
+          "nome": "Queijo derretido extra",
+          "preco": 2
+        },
+        {
+          "nome": "Molho da casa extra",
+          "preco": 3
+        }
+      ],
+      "opcoesProduto": [
+        "Mal passado",
+        "Ao ponto",
+        "Bem passado"
+      ]
+    },
+    {
+      "id": 6,
+      "nome": "Sanduíche de Picanha",
+      "descricaoCurta": "Fatias de picanha grelhada, queijo, rúcula e maionese defumada.",
+      "descricaoCompleta": "Fatias de picanha grelhada empilhadas em pão fresco, com queijo, rúcula e maionese defumada. O contraste entre o frescor da rúcula e a carne suculenta faz dele um dos lanches mais pedidos. Você escolhe o ponto da carne.",
+      "imagem": "assets/images/lanches/sanduiche-de-picanha.jpeg",
+      "categoria": "Lanches",
+      "preco": 42.9,
+      "tags": [
+        "sanduíche",
+        "lanche",
+        "picanha",
+        "defumado"
+      ],
+      "destaque": false,
+      "emEstoque": true,
+      "vendas": 1,
+      "ingredientes": [
+        "Picanha",
+        "Queijo",
+        "Rúcula",
+        "Maionese Defumada"
+      ],
+      "removiveis": [
+        "Queijo",
+        "Rúcula",
+        "Maionese Defumada"
+      ],
+      "extras": [
+        {
+          "nome": "Ovo frito",
+          "preco": 3
+        },
+        {
+          "nome": "Bacon",
+          "preco": 6
+        },
+        {
+          "nome": "Queijo extra",
+          "preco": 2
+        },
+        {
+          "nome": "Maionese Defumada extra",
+          "preco": 3
+        }
+      ],
+      "opcoesProduto": [
+        "Mal passado",
+        "Ao ponto",
+        "Bem passado"
+      ]
+    },
+    {
+      "id": 7,
+      "nome": "Sanduíche de Costela Desfiada",
+      "descricaoCurta": "Costela desfiada e macia, cheddar cremoso e cebola crispy no pão de brioche.",
+      "descricaoCompleta": "Costela desfiada e macia, coberta com cheddar cremoso e cebola crispy, servida em pão de brioche. Um lanche cheio de textura e sabor, perfeito para matar a fome com estilo.",
+      "imagem": "assets/images/lanches/sanduiche-de-costela.jpg",
+      "categoria": "Lanches",
+      "preco": 39.9,
+      "tags": [
+        "sanduíche",
+        "lanche",
+        "costela",
+        "cheddar"
+      ],
+      "destaque": false,
+      "emEstoque": true,
+      "vendas": 4,
+      "ingredientes": [
+        "Costela",
+        "Cheddar",
+        "Cebola Crispy",
+        "Pão de Brioche"
+      ],
+      "removiveis": [
+        "Cheddar",
+        "Cebola Crispy"
+      ],
+      "extras": [
+        {
+          "nome": "Ovo frito",
+          "preco": 3
+        },
+        {
+          "nome": "Bacon",
+          "preco": 6
+        },
+        {
+          "nome": "Cheddar extra",
+          "preco": 5
+        },
+        {
+          "nome": "Molho da casa",
+          "preco": 3
+        }
+      ],
+      "opcoesProduto": [
+        "Mal passado",
+        "Ao ponto",
+        "Bem passado"
+      ]
+    },
+    {
+      "id": 8,
+      "nome": "Petit Gâteau",
+      "descricaoCurta": "Bolinho de chocolate com centro cremoso, servido com sorvete.",
+      "descricaoCompleta": "Bolinho de chocolate com massa externa macia e centro cremoso que escorre ao ser cortado, servido com uma bola de sorvete à sua escolha. A combinação do quente com o gelado é irresistível.",
+      "imagem": "assets/images/sobremesas/petit-gateau.jpg",
+      "categoria": "Sobremesas",
+      "preco": 24.9,
+      "tags": [
+        "sobremesa",
+        "chocolate",
+        "sorvete",
+        "quente"
+      ],
+      "destaque": false,
+      "emEstoque": true,
+      "vendas": 6,
+      "ingredientes": [
+        "Chocolate",
+        "Creme"
+      ],
+      "removiveis": [],
+      "extras": [
+        {
+          "nome": "Bola de sorvete extra",
+          "preco": 6
+        },
+        {
+          "nome": "Calda extra",
+          "preco": 3
+        },
+        {
+          "nome": "Chantilly",
+          "preco": 4
+        }
+      ],
+      "opcoesProduto": [
+        "Sorvete de Creme",
+        "Sorvete de Chocolate",
+        "Sorvete de Morango"
+      ]
+    },
+    {
+      "id": 9,
+      "nome": "Pudim de Leite",
+      "descricaoCurta": "Pudim tradicional, cremoso e com calda de caramelo.",
+      "descricaoCompleta": "Pudim tradicional de leite, cremoso e sem furinhos, coberto com calda de caramelo na medida certa. Uma sobremesa clássica para fechar a refeição com doçura.",
+      "imagem": "assets/images/sobremesas/pudim-de-leite.jpeg",
+      "categoria": "Sobremesas",
+      "preco": 16.9,
+      "tags": [
+        "sobremesa",
+        "tradicional",
+        "caramelo",
+        "leite"
+      ],
+      "destaque": false,
+      "emEstoque": true,
+      "vendas": 0,
+      "ingredientes": [
+        "Leite",
+        "Creme"
+      ],
+      "removiveis": [],
+      "extras": [
+        {
+          "nome": "Chantilly",
+          "preco": 4
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "nome": "Brownie com Sorvete",
+      "descricaoCurta": "Brownie de chocolate quentinho com bola de sorvete e calda de chocolate.",
+      "descricaoCompleta": "Brownie de chocolate servido quentinho, com bola de sorvete à escolha e calda de chocolate por cima. Casca levemente crocante e interior macio, uma sobremesa para os apaixonados por chocolate.",
+      "imagem": "assets/images/sobremesas/brownie-com-sorvete.jpeg",
+      "categoria": "Sobremesas",
+      "preco": 22.9,
+      "tags": [
+        "sobremesa",
+        "chocolate",
+        "sorvete",
+        "brownie"
+      ],
+      "destaque": false,
+      "emEstoque": true,
+      "vendas": 0,
+      "ingredientes": [
+        "Chocolate",
+        "Sorvete",
+        "Calda de Chocolate"
+      ],
+      "removiveis": [],
+      "extras": [
+        {
+          "nome": "Bola de sorvete extra",
+          "preco": 6
+        },
+        {
+          "nome": "Calda extra",
+          "preco": 3
+        },
+        {
+          "nome": "Chantilly",
+          "preco": 4
+        }
+      ],
+      "opcoesProduto": [
+        "Sorvete de Creme",
+        "Sorvete de Chocolate",
+        "Sorvete de Morango"
+      ]
+    },
+    {
+      "id": 11,
+      "nome": "Refrigerante Lata",
+      "descricaoCurta": "Lata 350 ml, diversos sabores, servida gelada.",
+      "descricaoCompleta": "Refrigerante em lata de 350 ml, servido bem gelado. Escolha entre vários sabores e peça limão ou gelo sem custo extra.",
+      "imagem": "assets/images/bebidas/refrigerante-de-lata.jpg",
+      "categoria": "Bebidas",
+      "preco": 7.5,
+      "tags": [
+        "bebida",
+        "refrigerante",
+        "gelado",
+        "lata"
+      ],
+      "destaque": false,
+      "emEstoque": true,
+      "vendas": 16,
+      "ingredientes": [],
+      "removiveis": [],
+      "extras": [
+        {
+          "nome": "Limão",
+          "preco": 0
+        },
+        {
+          "nome": "Gelo",
+          "preco": 0
+        }
+      ],
+      "opcoesProduto": [
+        "Coca-Cola",
+        "Guaraná",
+        "Fanta Laranja",
+        "Fanta Uva",
+        "Sprite",
+        "Pepsi"
+      ]
+    },
+    {
+      "id": 12,
+      "nome": "Suco Natural",
+      "descricaoCurta": "Suco feito na hora com frutas frescas. Pergunte pelos sabores do dia.",
+      "descricaoCompleta": "Suco feito na hora com frutas frescas selecionadas, sem conservantes. Escolha o sabor entre as opções do dia e peça com limão ou gelo, se preferir.",
+      "imagem": "assets/images/bebidas/suco-natural.jpeg",
+      "categoria": "Bebidas",
+      "preco": 12,
+      "tags": [
+        "bebida",
+        "suco",
+        "natural",
+        "fruta"
+      ],
+      "destaque": false,
+      "emEstoque": true,
+      "vendas": 0,
+      "ingredientes": [
+        "Frutas Frescas"
+      ],
+      "removiveis": [],
+      "extras": [
+        {
+          "nome": "Limão",
+          "preco": 0
+        },
+        {
+          "nome": "Gelo",
+          "preco": 0
+        }
+      ],
+      "opcoesProduto": [
+        "Laranja",
+        "Abacaxi",
+        "Manga",
+        "Morango",
+        "Maracujá",
+        "Uva"
+      ]
+    },
+    {
+      "id": 13,
+      "nome": "Cerveja Long Neck",
+      "descricaoCurta": "Long neck 330 ml, estupidamente gelada, ideal para acompanhar a carne.",
+      "descricaoCompleta": "Cerveja long neck de 330 ml, estupidamente gelada, ideal para acompanhar a carne. Escolha a marca entre as opções disponíveis.",
+      "imagem": "assets/images/bebidas/cerveja-long-neck.jpg",
+      "categoria": "Bebidas",
+      "preco": 12.9,
+      "tags": [
+        "bebida",
+        "cerveja",
+        "gelada",
+        "long neck"
+      ],
+      "destaque": false,
+      "emEstoque": true,
+      "vendas": 0,
+      "ingredientes": [],
+      "removiveis": [],
+      "extras": [
+        {
+          "nome": "Limão",
+          "preco": 0
+        },
+        {
+          "nome": "Gelo",
+          "preco": 0
+        }
+      ],
+      "opcoesProduto": [
+        "Heineken",
+        "Budweiser",
+        "Stella Artois",
+        "Eisenbahn",
+        "Brahma",
+        "Skol"
+      ]
+    },
+    {
+      "id": 14,
+      "nome": "Água Mineral",
+      "descricaoCurta": "Garrafa 500 ml, com ou sem gás.",
+      "descricaoCompleta": "Água mineral em garrafa de 500 ml, disponível com ou sem gás. Perfeita para acompanhar qualquer prato do cardápio.",
+      "imagem": "assets/images/bebidas/agua-mineral.jpg",
+      "categoria": "Bebidas",
+      "preco": 5,
+      "tags": [
+        "bebida",
+        "água",
+        "sem álcool",
+        "com gás"
+      ],
+      "destaque": false,
+      "emEstoque": true,
+      "vendas": 7,
+      "ingredientes": [],
+      "removiveis": [],
+      "extras": [
+        {
+          "nome": "Limão",
+          "preco": 0
+        },
+        {
+          "nome": "Gelo",
+          "preco": 0
+        }
+      ],
+      "opcoesProduto": [
+        "Com Gás",
+        "Sem Gás"
+      ]
+    }
+  ],
+  "endereco": [
+    {
+      "rua": "Rua Cláudio Manoel, 1162",
+      "cidade": "Belo Horizonte",
+      "estado": "MG"
+    }
+  ],
+  "categorias": [
+    {
+      "id": 1,
+      "nome": "Pratos Principais",
+      "chave": "pratos",
+      "icone": "🍽️"
+    },
+    {
+      "id": 2,
+      "nome": "Lanches",
+      "chave": "lanches",
+      "icone": "🍔"
+    },
+    {
+      "id": 3,
+      "nome": "Sobremesas",
+      "chave": "sobremesas",
+      "icone": "🍰"
+    },
+    {
+      "id": 4,
+      "nome": "Bebidas",
+      "chave": "bebidas",
+      "icone": "🥤"
+    }
+  ],
+  "comentarios": [
+    {
+      "id": 1,
+      "estrelas": 5,
+      "cliente": "Rafael Mendes",
+      "comentario": "A picanha chegou no ponto exato que pedi. Suculenta, macia e muito bem servida. Voltarei com certeza!"
+    },
+    {
+      "id": 2,
+      "estrelas": 5,
+      "cliente": "Camila Rocha",
+      "comentario": "Melhor hambúrguer da região! A cebola caramelizada com o molho da casa faz toda a diferença."
+    },
+    {
+      "id": 3,
+      "estrelas": 4,
+      "cliente": "João Pedro Alves",
+      "comentario": "Costela assada desmanchando de tão macia. Só achei a espera um pouco longa num sábado cheio."
+    },
+    {
+      "id": 4,
+      "estrelas": 5,
+      "cliente": "Fernanda Lima",
+      "comentario": "Atendimento atencioso e ambiente aconchegante. O petit gâteau é de outro mundo!"
+    },
+    {
+      "id": 5,
+      "estrelas": 5,
+      "cliente": "Lucas Barbosa",
+      "comentario": "Cortes nobres e porções fartas, como prometido. Deu para dividir em dois sem passar fome."
+    },
+    {
+      "id": 6,
+      "estrelas": 4,
+      "cliente": "Beatriz Nogueira",
+      "comentario": "O ancho grelhado estava delicioso e as batatas rústicas, crocantes. Preço justo pela qualidade."
+    },
+    {
+      "id": 7,
+      "estrelas": 5,
+      "cliente": "Thiago Ferreira",
+      "comentario": "O sanduíche de picanha é viciante. Já virou o meu almoço de toda sexta-feira."
+    },
+    {
+      "id": 8,
+      "estrelas": 3,
+      "cliente": "Juliana Martins",
+      "comentario": "A comida é boa, mas o salão estava barulhento e demorei a ser atendida. Espero que melhorem."
+    },
+    {
+      "id": 9,
+      "estrelas": 5,
+      "cliente": "Gustavo Ribeiro",
+      "comentario": "Pedi pelo cardápio virtual e personalizei o lanche do jeito que eu queria. Muito prático!"
+    },
+    {
+      "id": 10,
+      "estrelas": 5,
+      "cliente": "Aline Teixeira",
+      "comentario": "Fraldinha com alho perfeita! Tempero na medida e arroz soltinho."
+    },
+    {
+      "id": 11,
+      "estrelas": 4,
+      "cliente": "Marcelo Duarte",
+      "comentario": "Ótima opção para ir em família. As crianças adoraram o pudim de leite."
+    },
+    {
+      "id": 12,
+      "estrelas": 5,
+      "cliente": "Patrícia Gomes",
+      "comentario": "A cerveja vem estupidamente gelada, como diz o cardápio, e combina demais com a carne."
+    },
+    {
+      "id": 13,
+      "estrelas": 4,
+      "cliente": "Diego Carvalho",
+      "comentario": "Sanduíche de costela desfiada muito saboroso, com cheddar cremoso. Só faltou um pouco mais de cebola crispy."
+    },
+    {
+      "id": 14,
+      "estrelas": 5,
+      "cliente": "Larissa Pinto",
+      "comentario": "Comemoramos meu aniversário aqui e a equipe tratou a gente super bem. Recomendo demais!"
+    },
+    {
+      "id": 15,
+      "estrelas": 5,
+      "cliente": "Rodrigo Azevedo",
+      "comentario": "O ponto da carne é impecável. Dá para sentir o cuidado no fogo e na brasa."
+    },
+    {
+      "id": 16,
+      "estrelas": 3,
+      "cliente": "Vanessa Moreira",
+      "comentario": "O prato estava gostoso, mas chegou um pouco morno. Em compensação, a equipe foi muito simpática."
+    },
+    {
+      "id": 17,
+      "estrelas": 5,
+      "cliente": "Felipe Castro",
+      "comentario": "Brownie quentinho com sorvete e calda de chocolate na medida. Sobremesa nota dez."
+    },
+    {
+      "id": 18,
+      "estrelas": 4,
+      "cliente": "Renata Souza",
+      "comentario": "Suco natural feito na hora, bem fresquinho. A picanha também estava ótima."
+    },
+    {
+      "id": 19,
+      "estrelas": 5,
+      "cliente": "André Silveira",
+      "comentario": "Custo-benefício excelente. Carne de qualidade, porção generosa e atendimento rápido."
+    },
+    {
+      "id": 20,
+      "estrelas": 5,
+      "cliente": "Carolina Freitas",
+      "comentario": "Já virei cliente fiel! Sempre que bate vontade de carne de verdade, é aqui que eu venho."
+    }
+  ],
+  "usuarios": [
+    {
+      "id": 0,
+      "nome": "Administrador",
+      "perfil": "adm",
+      "login": "admin",
+      "senha": "123",
+      "favoritos": []
+    },
+    {
+      "id": 1,
+      "nome": "Cliente",
+      "perfil": "cliente",
+      "login": "cliente",
+      "senha": "123",
+      "favoritos": [
+        14,
+        7,
+        3
+      ]
+    }
+  ],
+  "pedidos": [
+    {
+      "itens": [
+        {
+          "id": 1,
+          "nome": "Picanha na Chapa",
+          "categoria": "Pratos Principais",
+          "precoBase": 89.9,
+          "extras": [
+            {
+              "nome": "Ovo frito",
+              "preco": 3
+            }
+          ],
+          "removidos": [
+            "Vinagrete"
+          ],
+          "opcoesProduto": null,
+          "precoUnitario": 92.9,
+          "quantidade": 1,
+          "subtotal": 92.9
+        },
+        {
+          "id": 1,
+          "nome": "Picanha na Chapa",
+          "categoria": "Pratos Principais",
+          "precoBase": 89.9,
+          "extras": [
+            {
+              "nome": "Queijo coalho",
+              "preco": 10
+            },
+            {
+              "nome": "Batata frita",
+              "preco": 15
+            }
+          ],
+          "removidos": [
+            "Arroz"
+          ],
+          "opcoesProduto": null,
+          "precoUnitario": 114.9,
+          "quantidade": 1,
+          "subtotal": 114.9
+        },
+        {
+          "id": 1,
+          "nome": "Picanha na Chapa",
+          "categoria": "Pratos Principais",
+          "precoBase": 89.9,
+          "extras": [],
+          "removidos": [],
+          "opcoesProduto": null,
+          "precoUnitario": 89.9,
+          "quantidade": 1,
+          "subtotal": 89.9
+        },
+        {
+          "id": 3,
+          "nome": "Costela Assada",
+          "categoria": "Pratos Principais",
+          "precoBase": 79.9,
+          "extras": [
+            {
+              "nome": "Queijo coalho",
+              "preco": 10
+            }
+          ],
+          "removidos": [],
+          "opcoesProduto": null,
+          "precoUnitario": 89.9,
+          "quantidade": 4,
+          "subtotal": 359.6
+        },
+        {
+          "id": 3,
+          "nome": "Costela Assada",
+          "categoria": "Pratos Principais",
+          "precoBase": 79.9,
+          "extras": [
+            {
+              "nome": "Batata frita",
+              "preco": 15
+            }
+          ],
+          "removidos": [],
+          "opcoesProduto": null,
+          "precoUnitario": 94.9,
+          "quantidade": 1,
+          "subtotal": 94.9
+        },
+        {
+          "id": 6,
+          "nome": "Sanduíche de Picanha",
+          "categoria": "Lanches",
+          "precoBase": 42.9,
+          "extras": [],
+          "removidos": [],
+          "opcoesProduto": "Ao ponto",
+          "precoUnitario": 42.9,
+          "quantidade": 1,
+          "subtotal": 42.9
+        },
+        {
+          "id": 5,
+          "nome": "Burger Parada Dura",
+          "categoria": "Lanches",
+          "precoBase": 36.9,
+          "extras": [
+            {
+              "nome": "Ovo frito",
+              "preco": 3
+            }
+          ],
+          "removidos": [],
+          "opcoesProduto": "Bem passado",
+          "precoUnitario": 39.9,
+          "quantidade": 1,
+          "subtotal": 39.9
+        },
+        {
+          "id": 7,
+          "nome": "Sanduíche de Costela Desfiada",
+          "categoria": "Lanches",
+          "precoBase": 39.9,
+          "extras": [],
+          "removidos": [],
+          "opcoesProduto": null,
+          "precoUnitario": 39.9,
+          "quantidade": 4,
+          "subtotal": 159.6
+        },
+        {
+          "id": 5,
+          "nome": "Burger Parada Dura",
+          "categoria": "Lanches",
+          "precoBase": 36.9,
+          "extras": [],
+          "removidos": [
+            "Queijo derretido"
+          ],
+          "opcoesProduto": null,
+          "precoUnitario": 36.9,
+          "quantidade": 1,
+          "subtotal": 36.9
+        },
+        {
+          "id": 8,
+          "nome": "Petit Gâteau",
+          "categoria": "Sobremesas",
+          "precoBase": 24.9,
+          "extras": [],
+          "removidos": [],
+          "opcoesProduto": "Sorvete de Creme",
+          "precoUnitario": 24.9,
+          "quantidade": 1,
+          "subtotal": 24.9
+        },
+        {
+          "id": 8,
+          "nome": "Petit Gâteau",
+          "categoria": "Sobremesas",
+          "precoBase": 24.9,
+          "extras": [],
+          "removidos": [],
+          "opcoesProduto": "Sorvete de Chocolate",
+          "precoUnitario": 24.9,
+          "quantidade": 4,
+          "subtotal": 99.6
+        },
+        {
+          "id": 8,
+          "nome": "Petit Gâteau",
+          "categoria": "Sobremesas",
+          "precoBase": 24.9,
+          "extras": [
+            {
+              "nome": "Calda extra",
+              "preco": 3
+            }
+          ],
+          "removidos": [],
+          "opcoesProduto": "Sorvete de Morango",
+          "precoUnitario": 27.9,
+          "quantidade": 1,
+          "subtotal": 27.9
+        },
+        {
+          "id": 11,
+          "nome": "Refrigerante Lata",
+          "categoria": "Bebidas",
+          "precoBase": 7.5,
+          "extras": [],
+          "removidos": [],
+          "opcoesProduto": "Guaraná",
+          "precoUnitario": 7.5,
+          "quantidade": 3,
+          "subtotal": 22.5
+        },
+        {
+          "id": 11,
+          "nome": "Refrigerante Lata",
+          "categoria": "Bebidas",
+          "precoBase": 7.5,
+          "extras": [],
+          "removidos": [],
+          "opcoesProduto": "Fanta Uva",
+          "precoUnitario": 7.5,
+          "quantidade": 5,
+          "subtotal": 37.5
+        },
+        {
+          "id": 11,
+          "nome": "Refrigerante Lata",
+          "categoria": "Bebidas",
+          "precoBase": 7.5,
+          "extras": [],
+          "removidos": [],
+          "opcoesProduto": "Coca-Cola",
+          "precoUnitario": 7.5,
+          "quantidade": 8,
+          "subtotal": 60
+        },
+        {
+          "id": 14,
+          "nome": "Água Mineral",
+          "categoria": "Bebidas",
+          "precoBase": 5,
+          "extras": [],
+          "removidos": [],
+          "opcoesProduto": null,
+          "precoUnitario": 5,
+          "quantidade": 1,
+          "subtotal": 5
+        }
+      ],
+      "totalItens": 38,
+      "vendaTotal": 1308.9,
+      "atualizadoEm": "2026-11-05T23:49:32.140Z",
+      "data": "2026-11-05T23:49:32.220Z",
+      "id": 1
+    },
+    {
+      "itens": [
+        {
+          "id": 14,
+          "nome": "Água Mineral",
+          "categoria": "Bebidas",
+          "precoBase": 5,
+          "extras": [],
+          "removidos": [],
+          "opcoesProduto": "Com Gás",
+          "precoUnitario": 5,
+          "quantidade": 1,
+          "subtotal": 5
+        },
+        {
+          "id": 14,
+          "nome": "Água Mineral",
+          "categoria": "Bebidas",
+          "precoBase": 5,
+          "extras": [],
+          "removidos": [],
+          "opcoesProduto": "Sem Gás",
+          "precoUnitario": 5,
+          "quantidade": 4,
+          "subtotal": 20
+        },
+        {
+          "id": 14,
+          "nome": "Água Mineral",
+          "categoria": "Bebidas",
+          "precoBase": 5,
+          "extras": [
+            {
+              "nome": "Gelo",
+              "preco": 0
+            }
+          ],
+          "removidos": [],
+          "opcoesProduto": null,
+          "precoUnitario": 5,
+          "quantidade": 1,
+          "subtotal": 5
+        }
+      ],
+      "totalItens": 6,
+      "vendaTotal": 30,
+      "atualizadoEm": "2026-11-05T23:50:30.807Z",
+      "data": "2026-11-05T23:50:30.851Z",
+      "id": 2
+    }
+  ]
+}

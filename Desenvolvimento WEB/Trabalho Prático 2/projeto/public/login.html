@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="pagina-simples">
+  <main class="pagina-simples">
+    <section class="form-card">
+      <img src="assets/images/logo.png" alt="Trio Parada Dura" class="form-logo">
+
+      <form id="form-login" class="form-grid">
+        <label class="form-campo">
+          <span>Login</span>
+          <input id="login" name="login" type="text" autocomplete="username" required>
+        </label>
+
+        <label class="form-campo">
+          <span>Senha</span>
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required>
+        </label>
+
+        <p id="login-mensagem" class="form-mensagem form-mensagem--erro" role="alert"></p>
+        <button type="submit" class="btn primario">Entrar</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="assets/scripts/login.js"></script>
+  <script>
+    document.getElementById("form-login").addEventListener("submit", async function (evento) {
+      evento.preventDefault();
+
+      const login = document.getElementById("login").value.trim();
+      const senha = document.getElementById("senha").value;
+      const mensagem = document.getElementById("login-mensagem");
+      mensagem.textContent = "";
+
+      const sucesso = await loginUser(login, senha);
+      if (sucesso) {
+        window.location.href = "index.html";
+      } else {
+        mensagem.textContent = "Login ou senha inválidos. Verifique se o JSON Server está ativo.";
+      }
+    });
+  </script>
+</body>
+</html>
